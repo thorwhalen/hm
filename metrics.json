@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 3.1011669635772705,
-  "commit_message": "Merge c98fed5db798398038c7260cec70d22d4296439b into c0c0069dac8c1029bb64fa1e0ece7bf673ef6447",
-  "commit_sha": "df054dc12a6d3d8cabdc80267ec4eff6b37b587e",
+  "collection_duration_seconds": 3.530940532684326,
+  "commit_message": "Cache the CMU dictionary fetch on disk; hermetic tests from a bundled slice (#1)",
+  "commit_sha": "c98fed5db798398038c7260cec70d22d4296439b",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -42,6 +42,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-06T01:18:33.649872Z",
+  "timestamp": "2026-12-06T01:18:38.304307Z",
   "workflow_status": {}
 }
