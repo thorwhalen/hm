@@ -255,7 +255,10 @@
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#hm.phonemes.keys_for_value" title="hm.phonemes.keys_for_value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">keys_for_value</span></code></a>(d)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#hm.phonemes.cache_dir" title="hm.phonemes.cache_dir"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cache_dir</span></code></a>()</p></td>
+<td><p>The folder CMU dictionary files are cached in: <code class="docutils literal notranslate"><span class="pre">$HM_CACHE_DIR</span></code>, else <code class="docutils literal notranslate"><span class="pre">$XDG_CACHE_HOME/hm</span></code>, else <code class="docutils literal notranslate"><span class="pre">~/.cache/hm</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#hm.phonemes.keys_for_value" title="hm.phonemes.keys_for_value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">keys_for_value</span></code></a>(d)</p></td>
 <td><p>An inverse of dict <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p></td>
 </tr>
 </tbody>
@@ -276,7 +279,7 @@
 </div>
 <dl class="py class">
 <dt class="sig sig-object py" id="hm.phonemes.MajorSystem">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hm.phonemes.</span></span><span class="sig-name descname"><span class="pre">MajorSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">url_term_and_phones</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'http://svn.code.sf.net/p/cmusphinx/code/trunk/cmudict/cmudict-0.7b'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hm/phonemes.html#MajorSystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hm.phonemes.MajorSystem" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hm.phonemes.</span></span><span class="sig-name descname"><span class="pre">MajorSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">url_term_and_phones</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'https://svn.code.sf.net/p/cmusphinx/code/trunk/cmudict/cmudict-0.7b'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hm/phonemes.html#MajorSystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hm.phonemes.MajorSystem" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Phone</span></code></p>
 <p>See:    <a class="reference external" href="https://en.wikipedia.org/wiki/Mnemonic_major_system">https://en.wikipedia.org/wiki/Mnemonic_major_system</a></p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">MajorSystem</span><span class="p">()</span>
@@ -351,6 +354,13 @@ that correspond to a sequence of numbers, so that one can remember them:</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="hm.phonemes.cache_dir">
+<span class="sig-prename descclassname"><span class="pre">hm.phonemes.</span></span><span class="sig-name descname"><span class="pre">cache_dir</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hm/phonemes.html#cache_dir"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hm.phonemes.cache_dir" title="Link to this definition">¶</a></dt>
+<dd><p>The folder CMU dictionary files are cached in: <code class="docutils literal notranslate"><span class="pre">$HM_CACHE_DIR</span></code>, else
+<code class="docutils literal notranslate"><span class="pre">$XDG_CACHE_HOME/hm</span></code>, else <code class="docutils literal notranslate"><span class="pre">~/.cache/hm</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="hm.phonemes.keys_for_value">
 <span class="sig-prename descclassname"><span class="pre">hm.phonemes.</span></span><span class="sig-name descname"><span class="pre">keys_for_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hm/phonemes.html#keys_for_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hm.phonemes.keys_for_value" title="Link to this definition">¶</a></dt>
 <dd><p>An inverse of dict <code class="docutils literal notranslate"><span class="pre">d</span></code>.
@@ -407,6 +417,7 @@ a dict of <code class="docutils literal notranslate"><span class="pre">(unique_v
             <ul>
 <li><a class="reference internal" href="#">hm.phonemes</a><ul>
 <li><a class="reference internal" href="#hm.phonemes.MajorSystem"><code class="docutils literal notranslate"><span class="pre">MajorSystem</span></code></a></li>
+<li><a class="reference internal" href="#hm.phonemes.cache_dir"><code class="docutils literal notranslate"><span class="pre">cache_dir()</span></code></a></li>
 <li><a class="reference internal" href="#hm.phonemes.keys_for_value"><code class="docutils literal notranslate"><span class="pre">keys_for_value()</span></code></a></li>
 </ul>
 </li>
@@ -419,7 +430,7 @@ a dict of <code class="docutils literal notranslate"><span class="pre">(unique_v
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=b45afc8c"></script>
+</div><script src="../_static/documentation_options.js?v=162d0dcb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

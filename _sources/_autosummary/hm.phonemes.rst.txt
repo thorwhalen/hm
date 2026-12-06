@@ -8,6 +8,7 @@ hm.phonemes
 
    .. autosummary::
    
+      cache_dir
       keys_for_value
    
    .. rubric:: Classes

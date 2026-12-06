@@ -1,4 +1,4 @@
-> built 2026-11-23 07:50 UTC from 13a3b31 (master) · hm 0.0.7. Details: build_info.json
+> built 2026-12-06 01:20 UTC from edeba49 (master) · hm 0.0.8. Details: build_info.json
 
 # index.html.md
 
@@ -119,8 +119,9 @@ Mnemonic tools using phonemes
 
 ### Functions
 
-| [`keys_for_value`](_autosummary/hm.phonemes.html.md#hm.phonemes.keys_for_value)(d)   | An inverse of dict `d`.   |
-|----------------------------------------------------------------------|---------------------------|
+| [`cache_dir`](_autosummary/hm.phonemes.html.md#hm.phonemes.cache_dir)()       | The folder CMU dictionary files are cached in: `$HM_CACHE_DIR`, else `$XDG_CACHE_HOME/hm`, else `~/.cache/hm`.   |
+|--------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
+| [`keys_for_value`](_autosummary/hm.phonemes.html.md#hm.phonemes.keys_for_value)(d) | An inverse of dict `d`.                                                                                          |
 
 ### Classes
 
@@ -128,7 +129,7 @@ Mnemonic tools using phonemes
 |-------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
 | `Phone`(\*[, url_term_and_phones])                                                        |                                                                                                                      |
 
-### *class* hm.phonemes.MajorSystem(, url_term_and_phones='http://svn.code.sf.net/p/cmusphinx/code/trunk/cmudict/cmudict-0.7b')
+### *class* hm.phonemes.MajorSystem(, url_term_and_phones='https://svn.code.sf.net/p/cmusphinx/code/trunk/cmudict/cmudict-0.7b')
 
 Bases: `Phone`
 
@@ -214,6 +215,11 @@ that correspond to a sequence of numbers, so that one can remember them:
 'montroy', 'montuori', 'omohundro']
 ```
 
+### hm.phonemes.cache_dir()
+
+The folder CMU dictionary files are cached in: `$HM_CACHE_DIR`, else
+`$XDG_CACHE_HOME/hm`, else `~/.cache/hm`.
+
 ### hm.phonemes.keys_for_value(d)
 
 An inverse of dict `d`.
@@ -227,7 +233,7 @@ a dict of `(unique_value, group_of_key)` items.
 
 # About this build
 
-This documentation was built on **2026-11-23 07:50 UTC** from commit <a href="https://github.com/thorwhalen/hm/commit/13a3b319a7f0ed8b6a81aefa98dca633e3622522"><code>13a3b31</code></a> on branch <code>master</code>, for **hm 0.0.7** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 01:20 UTC** from commit <a href="https://github.com/thorwhalen/hm/commit/edeba492ef81210bb7cc165349217d09a15efba8"><code>edeba49</code></a> on branch <code>master</code>, for **hm 0.0.8** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -236,7 +242,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/hm/commit/13a3b319a7f0ed8b6a81aefa98dca633e3622522"><code>13a3b319a7f0ed8b6a81aefa98dca633e3622522</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/hm/commit/edeba492ef81210bb7cc165349217d09a15efba8"><code>edeba492ef81210bb7cc165349217d09a15efba8</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -247,15 +253,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/hm</code>                                                                 |
-| Run          | <a href="https://github.com/thorwhalen/hm/actions/runs/45133900060">45133900060</a>        |
+| Run          | <a href="https://github.com/thorwhalen/hm/actions/runs/47592495020">47592495020</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>13a3b319a7f0ed8b6a81aefa98dca633e3622522</code> (in the history of the built commit) |
+| Event commit | <code>edeba492ef81210bb7cc165349217d09a15efba8</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.24  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -274,14 +280,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/hm/0.0.7/">0.0.7</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/hm/0.0.8/">0.0.8</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/hm && cd hm
-git checkout 13a3b319a7f0ed8b6a81aefa98dca633e3622522
-pip install "epythet==0.2.24"
+git checkout edeba492ef81210bb7cc165349217d09a15efba8
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

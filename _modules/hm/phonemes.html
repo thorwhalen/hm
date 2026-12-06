@@ -244,21 +244,70 @@
 <span class="sd">Mnemonic tools using phonemes</span>
 <span class="sd">"""</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">methodcaller</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">chain</span><span class="p">,</span> <span class="n">product</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span><span class="p">,</span> <span class="n">defaultdict</span>
 
-<span class="n">rooturl</span> <span class="o">=</span> <span class="s2">"http://svn.code.sf.net/p/cmusphinx/code/trunk/cmudict/"</span>
+<span class="n">rooturl</span> <span class="o">=</span> <span class="s2">"https://svn.code.sf.net/p/cmusphinx/code/trunk/cmudict/"</span>
 <span class="n">url_term_and_phones</span> <span class="o">=</span> <span class="n">rooturl</span> <span class="o">+</span> <span class="s2">"cmudict-0.7b"</span>
 <span class="n">url_phones</span> <span class="o">=</span> <span class="n">rooturl</span> <span class="o">+</span> <span class="s2">"cmudict-0.7b.phones"</span>
 <span class="n">url_symbols</span> <span class="o">=</span> <span class="n">rooturl</span> <span class="o">+</span> <span class="s2">"cmudict-0.7b.symbols"</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_get_cmu_raw_data_text</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url_term_and_phones</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"latin1"</span><span class="p">):</span>
+<span class="n">CACHE_DIR_ENV</span> <span class="o">=</span> <span class="s2">"HM_CACHE_DIR"</span>  <span class="c1"># overrides the default cache folder</span>
+
+
+<div class="viewcode-block" id="cache_dir">
+<a class="viewcode-back" href="../../_autosummary/hm.phonemes.html#hm.phonemes.cache_dir">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cache_dir</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""The folder CMU dictionary files are cached in: ``$HM_CACHE_DIR``, else</span>
+<span class="sd">    ``$XDG_CACHE_HOME/hm``, else ``~/.cache/hm``."""</span>
+    <span class="k">if</span> <span class="n">override</span> <span class="o">:=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CACHE_DIR_ENV</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">override</span><span class="p">)</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"XDG_CACHE_HOME"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".cache"</span>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">base</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"hm"</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_download</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pyckup</span><span class="w"> </span><span class="kn">import</span> <span class="n">grab</span>
 
-    <span class="k">return</span> <span class="n">grab</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">encoding</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">grab</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_cmu_raw_data_text</span><span class="p">(</span>
+    <span class="n">url</span><span class="o">=</span><span class="n">url_term_and_phones</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"latin1"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="n">_download</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The text at ``url``, fetched at most once: later calls (and later runs) read it</span>
+<span class="sd">    from the cache folder (:func:`cache_dir`; pass ``cache`` to choose another, or</span>
+<span class="sd">    ``cache=False`` to always download).</span>
+
+<span class="sd">    &gt;&gt;&gt; import tempfile</span>
+<span class="sd">    &gt;&gt;&gt; calls = []</span>
+<span class="sd">    &gt;&gt;&gt; def fake(url):</span>
+<span class="sd">    ...     calls.append(url)</span>
+<span class="sd">    ...     return b'abc'</span>
+<span class="sd">    &gt;&gt;&gt; with tempfile.TemporaryDirectory() as tmp:</span>
+<span class="sd">    ...     first = _get_cmu_raw_data_text('http://x/y/dict', cache=tmp, download=fake)</span>
+<span class="sd">    ...     second = _get_cmu_raw_data_text('http://x/y/dict', cache=tmp, download=fake)</span>
+<span class="sd">    &gt;&gt;&gt; first == second == 'abc', len(calls)</span>
+<span class="sd">    (True, 1)</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">download</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">encoding</span><span class="p">)</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">cache</span><span class="p">)</span> <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cache_dir</span><span class="p">()</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="n">url</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">encoding</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">download</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+    <span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">tmp</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">()</span><span class="si">}</span><span class="s2">.tmp"</span><span class="p">)</span>
+    <span class="n">tmp</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>  <span class="c1"># atomic: a concurrent reader never sees half a file</span>
+    <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">encoding</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_text_to_term_and_phones</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
@@ -485,7 +534,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=b45afc8c"></script>
+</div><script src="../../_static/documentation_options.js?v=162d0dcb"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

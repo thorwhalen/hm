@@ -4,8 +4,9 @@ Mnemonic tools using phonemes
 
 ### Functions
 
-| [`keys_for_value`](#hm.phonemes.keys_for_value)(d)   | An inverse of dict `d`.   |
-|----------------------------------------------------------------------|---------------------------|
+| [`cache_dir`](#hm.phonemes.cache_dir)()       | The folder CMU dictionary files are cached in: `$HM_CACHE_DIR`, else `$XDG_CACHE_HOME/hm`, else `~/.cache/hm`.   |
+|--------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
+| [`keys_for_value`](#hm.phonemes.keys_for_value)(d) | An inverse of dict `d`.                                                                                          |
 
 ### Classes
 
@@ -13,7 +14,7 @@ Mnemonic tools using phonemes
 |-------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
 | `Phone`(\*[, url_term_and_phones])                                                        |                                                                                                                      |
 
-### *class* hm.phonemes.MajorSystem(, url_term_and_phones='http://svn.code.sf.net/p/cmusphinx/code/trunk/cmudict/cmudict-0.7b')
+### *class* hm.phonemes.MajorSystem(, url_term_and_phones='https://svn.code.sf.net/p/cmusphinx/code/trunk/cmudict/cmudict-0.7b')
 
 Bases: `Phone`
 
@@ -98,6 +99,11 @@ that correspond to a sequence of numbers, so that one can remember them:
 'monetary', 'monteiro', 'monterey', 'montero', 'monterrey', 'montrouis',
 'montroy', 'montuori', 'omohundro']
 ```
+
+### hm.phonemes.cache_dir()
+
+The folder CMU dictionary files are cached in: `$HM_CACHE_DIR`, else
+`$XDG_CACHE_HOME/hm`, else `~/.cache/hm`.
 
 ### hm.phonemes.keys_for_value(d)
 
