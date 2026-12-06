@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 2.873490333557129,
+  "collection_duration_seconds": 2.618716239929199,
   "commit_message": "Cache the CMU dictionary fetch on disk; hermetic tests from a bundled slice (#1) (#6)",
   "commit_sha": "edeba492ef81210bb7cc165349217d09a15efba8",
   "metrics": {
@@ -11,19 +11,19 @@
       "statements_total": 0
     },
     "umpyre_stats": {
-      "comment_lines": 17060,
-      "comment_lines_ratio": 0.05334617477282535,
-      "docs_lines": 43756,
-      "empty_lines": 39948,
-      "empty_lines_ratio": 0.12491635344811412,
-      "files_analyzed": 688,
-      "function_lines": 141712,
-      "function_lines_ratio": 0.4431297256393098,
-      "mean_lines_per_function": 16.969464734762305,
-      "num_classes": 1887,
-      "num_functions": 8351,
+      "comment_lines": 16679,
+      "comment_lines_ratio": 0.053188130809828274,
+      "docs_lines": 42861,
+      "empty_lines": 38911,
+      "empty_lines_ratio": 0.12408437903598706,
+      "files_analyzed": 677,
+      "function_lines": 137390,
+      "function_lines_ratio": 0.4381268236682239,
+      "mean_lines_per_function": 17.06920114299913,
+      "num_classes": 1826,
+      "num_functions": 8049,
       "pypi_version": "0.0.8",
-      "total_lines": 319798
+      "total_lines": 313585
     },
     "wily": {
       "cyclomatic_avg": 0.0,
@@ -42,6 +42,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-06T01:20:22.523496Z",
+  "timestamp": "2026-12-06T01:20:27.112940Z",
   "workflow_status": {}
 }
