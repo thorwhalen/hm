@@ -2,21 +2,67 @@
 Mnemonic tools using phonemes
 """
 
+import os
 from functools import cached_property
+from pathlib import Path
 from operator import methodcaller
 from itertools import chain, product
 from collections import Counter, defaultdict
 
-rooturl = "http://svn.code.sf.net/p/cmusphinx/code/trunk/cmudict/"
+rooturl = "https://svn.code.sf.net/p/cmusphinx/code/trunk/cmudict/"
 url_term_and_phones = rooturl + "cmudict-0.7b"
 url_phones = rooturl + "cmudict-0.7b.phones"
 url_symbols = rooturl + "cmudict-0.7b.symbols"
 
 
-def _get_cmu_raw_data_text(url=url_term_and_phones, encoding="latin1"):
+CACHE_DIR_ENV = "HM_CACHE_DIR"  # overrides the default cache folder
+
+
+def cache_dir():
+    """The folder CMU dictionary files are cached in: ``$HM_CACHE_DIR``, else
+    ``$XDG_CACHE_HOME/hm``, else ``~/.cache/hm``."""
+    if override := os.environ.get(CACHE_DIR_ENV):
+        return Path(override)
+    base = os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache"
+    return Path(base) / "hm"
+
+
+def _download(url: str) -> bytes:
     from pyckup import grab
 
-    return grab(url).decode(encoding)
+    return grab(url)
+
+
+def _get_cmu_raw_data_text(
+    url=url_term_and_phones, encoding="latin1", *, cache=None, download=_download
+):
+    """The text at ``url``, fetched at most once: later calls (and later runs) read it
+    from the cache folder (:func:`cache_dir`; pass ``cache`` to choose another, or
+    ``cache=False`` to always download).
+
+    >>> import tempfile
+    >>> calls = []
+    >>> def fake(url):
+    ...     calls.append(url)
+    ...     return b'abc'
+    >>> with tempfile.TemporaryDirectory() as tmp:
+    ...     first = _get_cmu_raw_data_text('http://x/y/dict', cache=tmp, download=fake)
+    ...     second = _get_cmu_raw_data_text('http://x/y/dict', cache=tmp, download=fake)
+    >>> first == second == 'abc', len(calls)
+    (True, 1)
+    """
+    if cache is False:
+        return download(url).decode(encoding)
+    folder = Path(cache) if cache is not None else cache_dir()
+    path = folder / url.rstrip("/").rsplit("/", 1)[-1]
+    if path.is_file():
+        return path.read_bytes().decode(encoding)
+    data = download(url)
+    folder.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)  # atomic: a concurrent reader never sees half a file
+    return data.decode(encoding)
 
 
 def _text_to_term_and_phones(text):
